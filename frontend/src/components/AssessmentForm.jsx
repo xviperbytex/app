@@ -101,6 +101,7 @@ const AssessmentForm = () => {
 
   const [results, setResults] = useState(null);
   const [showResults, setShowResults] = useState(false);
+  const [completedLessons, setCompletedLessons] = useState([]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
