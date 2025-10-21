@@ -445,9 +445,14 @@ const AssessmentForm = () => {
                   Writing: Segmenting/Encoding (CVC Words)
                 </Label>
                 <p className="text-sm text-gray-600 mt-1 mb-3">
-                  Assessor dictates CVC words (e.g., 's-a-t'). Learner must encode correctly.
+                  Dictate CVC words verbally. Learner must hear, segment, and write each sound.
                 </p>
-                <div className="flex items-center gap-3">
+                <ExamplesCarousel 
+                  items={SEGMENTING_EXAMPLES} 
+                  title="Segmenting Word" 
+                  type="word"
+                />
+                <div className="flex items-center gap-3 mt-3">
                   <Input
                     data-testid="segmenting-score-input"
                     type="number"
