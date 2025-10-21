@@ -353,9 +353,14 @@ const AssessmentForm = () => {
                   Reading: GPC Recognition (Instant Recall)
                 </Label>
                 <p className="text-sm text-gray-600 mt-1 mb-3">
-                  Assessor shows graphemes for Level 2 GPCs (s, a, t, p, i, n, m, d, g, o, c, k, e, u, r, h, b, f, l, ss, ff, ll, zz).
+                  Assessor shows graphemes for Level 2 GPCs. Show learner each grapheme and ask for the sound.
                 </p>
-                <div className="flex items-center gap-3">
+                <ExamplesCarousel 
+                  items={GPC_EXAMPLES} 
+                  title="GPC Grapheme" 
+                  type="grapheme"
+                />
+                <div className="flex items-center gap-3 mt-3">
                   <Input
                     data-testid="gpc-score-input"
                     type="number"
