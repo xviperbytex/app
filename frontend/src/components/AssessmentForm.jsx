@@ -381,9 +381,14 @@ const AssessmentForm = () => {
                   Reading: Blending (CVC Words)
                 </Label>
                 <p className="text-sm text-gray-600 mt-1 mb-3">
-                  Assessor provides CVC words (e.g., 'pat', 'sip'). Learner must blend accurately.
+                  Show learner written CVC words. Learner must sound out and blend to read the word.
                 </p>
-                <div className="flex items-center gap-3">
+                <ExamplesCarousel 
+                  items={BLENDING_EXAMPLES} 
+                  title="CVC Word" 
+                  type="word"
+                />
+                <div className="flex items-center gap-3 mt-3">
                   <Input
                     data-testid="blending-score-input"
                     type="number"
