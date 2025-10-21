@@ -417,9 +417,14 @@ const AssessmentForm = () => {
                   Reading: Tricky Words (Instant Recall)
                 </Label>
                 <p className="text-sm text-gray-600 mt-1 mb-3">
-                  Assessor shows Level 2 Tricky Words (the, to, I, no, go).
+                  Show learner each tricky word. Learner must read by sight (not phonetically decodable).
                 </p>
-                <div className="flex items-center gap-3">
+                <ExamplesCarousel 
+                  items={TRICKY_WORDS} 
+                  title="Tricky Word" 
+                  type="tricky"
+                />
+                <div className="flex items-center gap-3 mt-3">
                   <Input
                     data-testid="tricky-score-input"
                     type="number"
