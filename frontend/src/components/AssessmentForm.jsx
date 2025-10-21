@@ -583,9 +583,17 @@ const AssessmentForm = () => {
           </CardContent>
         </Card>
 
+        {/* Mini Lessons Section */}
+        {showResults && results && (
+          <MiniLessonsSection 
+            results={results} 
+            onLessonComplete={handleLessonComplete}
+          />
+        )}
+
         {/* Save Button */}
         {showResults && (
-          <div className="text-center mb-8">
+          <div className="text-center my-8">
             <Button
               data-testid="save-assessment-btn"
               onClick={saveAssessment}
@@ -595,6 +603,11 @@ const AssessmentForm = () => {
               <Save className="w-5 h-5 mr-2" />
               Save Assessment
             </Button>
+            {completedLessons.length > 0 && (
+              <p className="text-sm text-green-700 mt-3 font-medium">
+                ✓ {completedLessons.length} mini lesson{completedLessons.length > 1 ? 's' : ''} completed
+              </p>
+            )}
           </div>
         )}
       </div>
