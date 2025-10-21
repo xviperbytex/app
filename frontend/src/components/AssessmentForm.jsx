@@ -175,6 +175,11 @@ const AssessmentForm = () => {
     }, 100);
   };
 
+  const handleLessonComplete = (lessonArea) => {
+    setCompletedLessons((prev) => [...prev, lessonArea]);
+    toast.success(`${lessonArea.toUpperCase()} mini lesson completed!`);
+  };
+
   const saveAssessment = async () => {
     if (!formData.student_name) {
       toast.error('Please enter the learner\'s name');
@@ -215,6 +220,7 @@ const AssessmentForm = () => {
         });
         setResults(null);
         setShowResults(false);
+        setCompletedLessons([]);
       }, 1500);
     } catch (error) {
       console.error('Error saving assessment:', error);
