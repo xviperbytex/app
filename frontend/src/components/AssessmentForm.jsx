@@ -9,9 +9,71 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
 import { ClipboardList, Save, List } from 'lucide-react';
+import ExamplesCarousel from '@/components/ExamplesCarousel';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+// Example data for assessments
+const GPC_EXAMPLES = [
+  { display: 's', description: 'Letter sound "s" as in sun' },
+  { display: 'a', description: 'Letter sound "a" as in apple' },
+  { display: 't', description: 'Letter sound "t" as in tap' },
+  { display: 'p', description: 'Letter sound "p" as in pin' },
+  { display: 'i', description: 'Letter sound "i" as in ink' },
+  { display: 'n', description: 'Letter sound "n" as in net' },
+  { display: 'm', description: 'Letter sound "m" as in mat' },
+  { display: 'd', description: 'Letter sound "d" as in dog' },
+  { display: 'g', description: 'Letter sound "g" as in got' },
+  { display: 'o', description: 'Letter sound "o" as in orange' },
+  { display: 'c', description: 'Letter sound "c" as in cat' },
+  { display: 'k', description: 'Letter sound "k" as in kit' },
+  { display: 'e', description: 'Letter sound "e" as in egg' },
+  { display: 'u', description: 'Letter sound "u" as in up' },
+  { display: 'r', description: 'Letter sound "r" as in rat' },
+  { display: 'h', description: 'Letter sound "h" as in hat' },
+  { display: 'b', description: 'Letter sound "b" as in bat' },
+  { display: 'f', description: 'Letter sound "f" as in fan' },
+  { display: 'l', description: 'Letter sound "l" as in lap' },
+  { display: 'ss', description: 'Double s sound as in hiss' },
+  { display: 'ff', description: 'Double f sound as in puff' },
+  { display: 'll', description: 'Double l sound as in bell' },
+  { display: 'zz', description: 'Double z sound as in buzz' },
+];
+
+const BLENDING_EXAMPLES = [
+  { display: 'pat', description: 'p-a-t → pat (to touch gently)' },
+  { display: 'sip', description: 's-i-p → sip (to drink slowly)' },
+  { display: 'cat', description: 'c-a-t → cat (an animal)' },
+  { display: 'dog', description: 'd-o-g → dog (an animal)' },
+  { display: 'sun', description: 's-u-n → sun (in the sky)' },
+  { display: 'mat', description: 'm-a-t → mat (to wipe feet on)' },
+  { display: 'pig', description: 'p-i-g → pig (an animal)' },
+  { display: 'hat', description: 'h-a-t → hat (worn on head)' },
+  { display: 'bed', description: 'b-e-d → bed (for sleeping)' },
+  { display: 'hop', description: 'h-o-p → hop (to jump)' },
+];
+
+const TRICKY_WORDS = [
+  { display: 'the', description: 'High frequency word - "the"' },
+  { display: 'to', description: 'High frequency word - "to"' },
+  { display: 'I', description: 'High frequency word - "I"' },
+  { display: 'no', description: 'High frequency word - "no"' },
+  { display: 'go', description: 'High frequency word - "go"' },
+];
+
+const SEGMENTING_EXAMPLES = [
+  { display: 's-a-t', description: 'Dictate "sat" → learner writes s-a-t' },
+  { display: 'p-i-n', description: 'Dictate "pin" → learner writes p-i-n' },
+  { display: 'c-a-t', description: 'Dictate "cat" → learner writes c-a-t' },
+  { display: 'd-o-g', description: 'Dictate "dog" → learner writes d-o-g' },
+  { display: 'r-u-n', description: 'Dictate "run" → learner writes r-u-n' },
+  { display: 'h-o-t', description: 'Dictate "hot" → learner writes h-o-t' },
+  { display: 'b-i-g', description: 'Dictate "big" → learner writes b-i-g' },
+  { display: 'm-u-d', description: 'Dictate "mud" → learner writes m-u-d' },
+  { display: 't-o-p', description: 'Dictate "top" → learner writes t-o-p' },
+  { display: 'n-e-t', description: 'Dictate "net" → learner writes n-e-t' },
+];
 
 const AssessmentForm = () => {
   const navigate = useNavigate();
